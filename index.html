@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SS Collection Store</title>
+
+<style>
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #f8f8f8;
+}
+
+/* NAVBAR */
+
+nav {
+    background: rgb(226, 70, 143);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 40px;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav h1 {
+    color: pink;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: pink;
+}
+
+/* HERO */
+
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("https://images.unsplash.com/photo-1521335629791-ce4aec67dd47");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: rgb(236, 87, 174);
+    font-size: 50px;
+    font-weight: bold;
+    text-align: center;
+    animation: fadeIn 2s ease-in;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* PRODUCTS */
+
+.products {
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 10px;
+}
+
+.card p {
+    padding: 0 10px;
+    color: gray;
+}
+
+.card button {
+    margin: 10px;
+    padding: 12px;
+    border: none;
+    background: pink;
+    color: rgb(221, 39, 139);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.card button:hover {
+    background: rgb(255, 42, 141);
+    color: white;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 80px 40px;
+    background: white;
+    text-align: center;
+}
+
+.about h2 {
+    color: pink;
+    margin-bottom: 20px;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 80px 40px;
+    background: #f2f2f2;
+    text-align: center;
+}
+
+.contact h2 {
+    color: pink;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    margin-top: 30px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+textarea {
+    height: 120px;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: rgb(238, 58, 199);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: pink;
+    color: black;
+}
+
+/* FOOTER */
+
+footer {
+    background: rgb(230, 49, 133);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>SS Collection</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    New Fashion Collection 2026
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="shop">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b">
+        <h3>Girls Hoodie</h3>
+        <p>$25</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38">
+        <h3>Stylish Shirt</h3>
+        <p>$18</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+        <h3>Girls Top</h3>
+        <p>$15</p>
+        <button onclick="addCart()">Add to Cart</button>
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+        SS Collection is a modern fashion brand focused on trendy, stylish,
+        and affordable outfits for girls. Our mission is to bring confidence
+        and elegance through fashion. We deliver quality styles made with love.
+    </p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+<p>Can contact us at :urname@gmail.com</p>
+
+</section>
+
+<footer>
+    © 2026 SS Collection Store | All Rights Reserved
+</footer>
+
+<script>
+
+function addCart() {
+    alert("Item added to cart 🛒");
+}
+
+</script>
+
+</body>
+</html>
